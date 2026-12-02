@@ -1,0 +1,21 @@
+name: CI - Validador de Contrasenas
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Compilar con g++
+        run: g++ -Wall -Wextra -std=c++17 prueba_contrasenia.cpp -o prueba_contrasenia
+
+      - name: Ejecutar pruebas automatizadas
+        run: ./prueba_contrasenia
