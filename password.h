@@ -5,7 +5,7 @@
 #include <cctype>
 
 inline bool esContrasenaSegura(const std::string& pass) {
-    if (pass.length() < 8) {
+    if (pas.length() < 8) {
         return false;
     }
 
